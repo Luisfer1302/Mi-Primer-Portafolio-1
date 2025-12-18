@@ -1,0 +1,169 @@
+:root {
+    --primary: #00b4d8;
+    --dark: #03045e;
+    --text-main: #1e293b;
+    --text-dim: #64748b;
+    --white: #ffffff;
+    --light-bg: #f8fafc;
+    --border: #e2e8f0;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 10%; position: sticky; top: 0; z-index: 2000;
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+.logo { color: var(--dark); font-size: 1.1rem; }
+.dot { display: inline-block; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; margin-right: 5px; }
+.badge { font-size: 0.7rem; background: var(--light-bg); border: 1px solid var(--primary); padding: 2px 8px; border-radius: 20px; margin-left: 5px; font-weight: bold; }
+
+header nav ul { display: flex; list-style: none; gap: 2rem; }
+header nav a { text-decoration: none; color: var(--text-dim); font-weight: 500; transition: var(--transition); }
+header nav a:hover { color: var(--primary); }
+
+#menu-check, .menu-icono, .capa-cerrar { display: none; }
+
+/* --- HERO --- */
+.hero {
+    position: relative; height: 85vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1350&q=80') center/cover fixed;
+    color: white;
+}
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 4, 94, 0.75); z-index: 1; }
+.hero-content { position: relative; z-index: 2; padding: 0 5%; }
+.welcome-tag { display: inline-block; padding: 5px 15px; background: rgba(0, 180, 216, 0.2); border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--primary); text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.2rem, 8vw, 3.8rem); margin-bottom: 1.5rem; }
+.highlight { color: var(--primary); }
+.hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 3rem; color: #e0f2fe; }
+
+/* --- BOTONES --- */
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: var(--transition); display: inline-block; }
+.btn-primary { background: var(--primary); color: white; border: 1px solid var(--primary); }
+.btn-primary:hover { background: white; color: var(--dark); border-color: white; transform: translateY(-3px); }
+.btn-outline { border: 1px solid white; color: white; }
+.btn-outline:hover { background: white; color: var(--dark); }
+
+/* --- ESTUDIOS Y SILUETA --- */
+.container { padding: 80px 10%; }
+.section-title { text-align: center; font-size: 2.2rem; color: var(--dark); margin-bottom: 4rem; }
+.profile-layout { display: flex; gap: 4rem; flex-wrap: wrap; align-items: flex-start; }
+
+.profile-sidebar { 
+    flex: 0 0 320px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+}
+
+/* Efecto pegatina para tu silueta */
+.perfil-silueta-container {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+.mi-silueta {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Sombra que sigue el recorte de tu cuerpo */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+}
+
+.tech-stack { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+.skill-pill { background: var(--light-bg); border: 1px solid var(--border); padding: 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+.profile-info { flex: 1; min-width: 300px; }
+.timeline { border-left: 2px solid var(--border); padding-left: 2rem; }
+.timeline-item { position: relative; margin-bottom: 2.5rem; }
+.timeline-dot { position: absolute; left: calc(-2rem - 6px); top: 5px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; border: 4px solid white; box-shadow: 0 0 0 2px var(--primary); }
+.timeline-date { font-size: 0.85rem; color: var(--primary); font-weight: 700; display: block; margin-bottom: 5px; }
+.profile-bio { background: var(--light-bg); padding: 20px; border-radius: 12px; border-left: 5px solid var(--primary); font-style: italic; margin-top: 1rem; }
+
+/* --- EXPERIENCIA --- */
+.bg-light { background: var(--light-bg); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.project-card { background: white; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); transition: var(--transition); }
+.project-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.card-img img { width: 100%; height: 200px; object-fit: cover; }
+.card-content { padding: 1.5rem; }
+.card-tag { font-size: 0.7rem; color: var(--primary); font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: block; }
+
+/* --- CONTACTO --- */
+.contact-header { text-align: center; max-width: 800px; margin: 0 auto 3rem; }
+.contact-subtitle { font-size: 1.2rem; color: var(--text-dim); margin-top: -3rem; }
+
+.contact-wrapper {
+    display: flex; gap: 3rem; align-items: stretch;
+    max-width: 1100px; margin: 0 auto;
+}
+
+.contact-methods-sidebar {
+    flex: 1; display: flex; flex-direction: column; gap: 1rem; justify-content: space-between;
+}
+
+.contact-item {
+    display: flex; align-items: center; gap: 1rem; padding: 20px;
+    background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border);
+    transition: var(--transition);
+}
+.contact-item:hover { transform: translateY(-5px); border-color: var(--primary); background: var(--white); box-shadow: 0 10px 20px rgba(0,0,0,0.03); }
+.linkedin-card { background: rgba(0, 180, 216, 0.05); border: 1px dashed var(--primary); }
+.contact-item .icon { font-size: 1.4rem; background: white; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+
+.contact-form-container {
+    flex: 1.5; background: white; padding: 30px;
+    border-radius: 20px; border: 1px solid var(--border);
+    box-shadow: 0 10px 40px rgba(0, 180, 216, 0.05);
+}
+
+.minimal-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: flex; gap: 1rem; }
+.minimal-form input, .minimal-form textarea {
+    width: 100%; padding: 15px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--light-bg); font-family: inherit; transition: var(--transition);
+}
+.minimal-form input:focus { background: white; border-color: var(--primary); outline: none; }
+.btn-block { width: 100%; cursor: pointer; border: none; }
+
+/* --- FOOTER --- */
+footer { text-align: center; padding: 40px; color: var(--text-dim); border-top: 1px solid var(--border); }
+
+/* --- RESPONSIVE / MÓVIL --- */
+@media (max-width: 850px) {
+    .contact-wrapper { flex-direction: column; }
+    .contact-methods-sidebar { order: 2; }
+    .form-row { flex-direction: column; }
+    .contact-subtitle { margin-top: -2.5rem; padding: 0 10px; }
+}
+
+@media (max-width: 768px) {
+    /* Menú hamburguesa */
+    .menu-icono { display: flex; flex-direction: column; gap: 5px; cursor: pointer; z-index: 3000; }
+    .menu-icono span { width: 22px; height: 2px; background: var(--dark); }
+    #menu-check:checked ~ .capa-cerrar { display: block; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.25); z-index: 2500; }
+    header nav { position: fixed; top: 0; right: -100%; width: 260px; height: 100vh; background: white; display: flex; padding-top: 100px; transition: 0.4s; z-index: 2800; }
+    header nav ul { flex-direction: column; text-align: center; width: 100%; }
+    header nav a { display: block; padding: 20px; border-bottom: 1px solid var(--light-bg); }
+    #menu-check:checked ~ nav { right: 0; }
+    #menu-check:checked + .menu-icono span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    #menu-check:checked + .menu-icono span:nth-child(2) { opacity: 0; }
+    #menu-check:checked + .menu-icono span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Ajuste silueta en móvil */
+    .container { padding: 60px 8%; }
+    .profile-layout { flex-direction: column; align-items: center; }
+    .profile-sidebar { flex: 1; width: 100%; max-width: 280px; }
+    .mi-silueta { max-width: 220px; margin: 0 auto; }
+}
